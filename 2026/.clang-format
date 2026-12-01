@@ -1,0 +1,7 @@
+# .clang-format
+BasedOnStyle: LLVM
+
+# Match kilo's 2-space indentation
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
