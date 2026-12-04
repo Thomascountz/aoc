@@ -42,3 +42,40 @@ cc -std=c17 -Wall -Wextra -Wpedantic -g -O0 main.c -o solve
 ### `clang-format`
 
 - I'm just trying to get a feel for what canonical C looks like.
+
+###  `#define`
+
+- Creates a compile time constant.
+- Can't be typed directly, but it can be cast into a type
+  - e.g. `#define INPUT_BUFFER_BYTE_SIZE ((size_t)8)`
+
+### `assert.h`
+
+- `assert` is used for developer experience, not for runtime error handling.
+- They should only fail if the programmer made a mistake, otherwise use a conditional.
+- If you can't think of what to put in an `else` branch in an `if` statement, perhaps an `assert` can go there.
+- Assertions can be disabled by defining `NDEBUG` before including `assert.h`, e.g. `#define NDEBUG` or `gcc -DNDEBUG ...`. **Don't do this!**
+
+### Zero Initialization
+
+- Tiger Style says to not rely on default initialization
+  - `int x;` is uninitialized, but `int x = 0;` is initialized to zero.
+  - `char buffer[8];` is uninitialized, but `char buffer[8] = {0};` is initialized to zero.
+
+### `size_t` vs `uint64_t`/`uint32_t` vs `int`
+- `size_t` is the type of the result of `sizeof`, and is used for sizes and counts.
+  - It is an unsigned integer type, so it can never be negative.
+  - It is guaranteed to be able to hold the size of any object in memory.
+  - It is usually 64 bits on a 64-bit machine, and 32 bits on a 32-bit machine.
+- `uint64_t` and `uint32_t` are fixed width unsigned integer types.
+  - They are guaranteed to be 64 bits and 32 bits, respectively, on any machine.
+  - They are defined in `stdint.h`.
+  - These are used for business logic, e.g. the size of a file, or the number of elves.
+- `int` is a signed integer type, and is usually 32 bits on a 64-bit machine.
+  - This is considered legacy and should only be used for C APIs that require it.
+
+### Signed Integers
+- `int64_t` and `int32_t` are fixed width signed integer types.
+  - They have the same properties as the unsigned versions, but are used **differences** or **deltas**.
+  - Signed underflow is undefined behavior.
+  - Perfering signed integers halves your bounds checking.
