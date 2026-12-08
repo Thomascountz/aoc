@@ -11,25 +11,29 @@
 int main(void) {
   char read_buffer[INPUT_BUFFER_SIZE_BYTES] = {0};
   ssize_t read_result = read(0, read_buffer, sizeof(read_buffer));
-
   size_t read_buffer_size_bytes = 0;
-  if (read_result == READ_RESULT_ERROR) {
+
+  if (read_result < 0) {
+    assert(read_result == -1);
     // error
-  } else if (read_result == READ_RESULT_EOF) {
+  } else if (read_result == 0) {
     // eof
   } else {
     assert(read_result > 0);
-    read_buffer_size_bytes = read_result;
+
+    read_buffer_size_bytes = (size_t)read_result;
   }
 
   assert(read_buffer_size_bytes <= INPUT_BUFFER_SIZE_BYTES);
 
   for (size_t i = 0; i < read_buffer_size_bytes; i++) {
     char c = read_buffer[i];
+
     if (c != END_OF_LINE) {
       printf("%c\n", read_buffer[i]);
     } else {
-      printf("\ndone.");
+      break;
+      printf("done.\n");
     }
   }
 

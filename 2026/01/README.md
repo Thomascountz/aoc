@@ -63,6 +63,7 @@ cc -std=c17 -Wall -Wextra -Wpedantic -g -O0 main.c -o solve
   - `char buffer[8];` is uninitialized, but `char buffer[8] = {0};` is initialized to zero.
 
 ### `size_t` vs `uint64_t`/`uint32_t` vs `int`
+
 - `size_t` is the type of the result of `sizeof`, and is used for sizes and counts.
   - It is an unsigned integer type, so it can never be negative.
   - It is guaranteed to be able to hold the size of any object in memory.
@@ -75,7 +76,13 @@ cc -std=c17 -Wall -Wextra -Wpedantic -g -O0 main.c -o solve
   - This is considered legacy and should only be used for C APIs that require it.
 
 ### Signed Integers
+
 - `int64_t` and `int32_t` are fixed width signed integer types.
   - They have the same properties as the unsigned versions, but are used **differences** or **deltas**.
   - Signed underflow is undefined behavior.
   - Perfering signed integers halves your bounds checking.
+
+### Paired Assertions
+
+- `assert()` statements can act as an exact pair to `if` statements. 
+  - When an `if` branch handles a specific case, its `else` branch should explicitly assert the inverted invariant.
