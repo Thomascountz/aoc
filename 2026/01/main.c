@@ -22,10 +22,10 @@ static uint8_t ascii_char_to_int(char ascii_char) {
 
 int main(void) {
   char read_buffer[READ_BUFFER_SIZE_BYTES] = {0};
-  size_t bytes_read = 0;
 
   ssize_t read_result = read(STDIN_FILENO, read_buffer, sizeof(read_buffer));
 
+  size_t byte_count_read = 0;
   if (read_result < 0) {
     ASSERT(read_result == -1);
     // error
@@ -34,12 +34,11 @@ int main(void) {
   } else {
     ASSERT(read_result > 0);
 
-    bytes_read = (size_t)read_result;
+    byte_count_read = (size_t)read_result;
   }
+  ASSERT(byte_count_read <= READ_BUFFER_SIZE_BYTES);
 
-  ASSERT(bytes_read <= READ_BUFFER_SIZE_BYTES);
-
-  for (size_t byte_index = 0; byte_index < bytes_read; byte_index++) {
+  for (size_t byte_index = 0; byte_index < byte_count_read; byte_index++) {
     char byte = read_buffer[byte_index];
 
     if (byte != '\n') {
